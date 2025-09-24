@@ -28,7 +28,6 @@ let currentQuestion = "";
 
 let displayAnswer = "";
 let allOptionElements = "";
-
 let lastSelectedOption = "";
 
 let playerOneScore = 0;
@@ -119,10 +118,8 @@ function displayPlayerNamesAndScores() {
 
     if (index % 2 == 0) {
         displayCurrentPlayerElement.textContent = "CurrentPlayer:" + player1Name;
-
     } else {
         displayCurrentPlayerElement.textContent = "CurrentPlayer:" + player2Name;
-
     }
 }
 
@@ -143,26 +140,33 @@ function displayOptions() {
     const optionFourElement = document.getElementById("option-four");
 
     optionOneElement.textContent = options[0];
+    optionOneElement.style.color = "black";
+
     optionTwoElement.textContent = options[1];
+    optionTwoElement.style.color = "black";
+
     optionThreeElement.textContent = options[2];
+    optionThreeElement.style.color = "black";
+
     optionFourElement.textContent = options[3];
-    
+    optionFourElement.style.color = "black";
+
     displayAnswer = document.getElementById("display-answer"); 
 
     allOptionElements = [optionOneElement, optionTwoElement, optionThreeElement, optionFourElement];
 
     allOptionElements.forEach(function(optionElement) {
         optionElement.onclick = function () {
-            lastSelectedOption = optionElement.textContent
-            if (lastSelectedOption == currentQuestion.correctAnswer) {
-                displayAnswer.textContent = "Correct";
-                displayAnswer.style.color = "green";
-               
-            } else {
-                displayAnswer.textContent = "InCorrect";
-                displayAnswer.style.color = "red";
-            }
         
+            lastSelectedOption = optionElement.textContent
+            allOptionElements.forEach(function(el) { el.style.color = "black";});
+            optionElement.style.color = "green";
+            
+            if (lastSelectedOption == currentQuestion.correctAnswer) {
+                displayAnswer.textContent = " ";
+            } else {
+                displayAnswer.textContent = " ";
+            }
         };
     });
 }
